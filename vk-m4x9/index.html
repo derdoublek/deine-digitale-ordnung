@@ -11,7 +11,7 @@
     :root {
       color-scheme: light;
       --ink: #142b3b;
-      --muted: #64717a;
+      --muted: #5a6871;
       --paper: #f4f0e8;
       --card: #fffdf9;
       --blue: #164e63;
@@ -19,7 +19,7 @@
       --gold: #e5ad39;
       --line: rgba(20, 43, 59, .11);
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       min-height: 100vh;
       margin: 0;
@@ -33,35 +33,45 @@
         var(--paper);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    .page { width: min(100%, 440px); }
-    .topline { display: flex; align-items: center; gap: 10px; margin: 0 0 23px 5px; color: var(--muted); font-size: 12px; letter-spacing: .13em; text-transform: uppercase; }
+    .page { width: min(100%, 500px); }
+    .topline { display: flex; align-items: center; gap: 10px; margin: 0 0 23px 5px; color: var(--muted); font-size: 14px; letter-spacing: .13em; text-transform: uppercase; }
     .topline::before { content: ""; width: 26px; height: 2px; background: var(--gold); }
-    .panel { padding: 31px 24px 22px; border: 1px solid rgba(255,255,255,.85); border-radius: 27px; background: rgba(255,253,249,.86); box-shadow: 0 24px 70px rgba(20,43,59,.11); backdrop-filter: blur(12px); }
-    .profile { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
-    .mark { object-fit: cover; width: 62px; height: 62px; flex: 0 0 62px; display: grid; place-items: center; border-radius: 20px; color: #fff; background: var(--blue); font-family: Georgia, serif; font-size: 27px; box-shadow: 6px 6px 0 var(--gold); }
-    h1 { margin: 0 0 3px; font-size: 27px; line-height: 1.08; letter-spacing: -.045em; }
-    .role { margin: 0; color: var(--muted); font-size: 13px; }
-    .intro { margin: 0 0 23px; color: #43545e; font-size: 15px; line-height: 1.6; }
-    .eyebrow { margin: 0 0 10px 2px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
-    .links { display: grid; gap: 11px; }
-    .link { min-height: 78px; display: flex; align-items: center; gap: 14px; padding: 14px; border: 1px solid var(--line); border-radius: 17px; color: inherit; background: var(--card); text-decoration: none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
-    .link:hover, .link:focus-visible { transform: translateY(-2px); border-color: rgba(22,78,99,.32); box-shadow: 0 10px 23px rgba(20,43,59,.08); outline: none; }
-    .icon { width: 44px; height: 44px; flex: 0 0 44px; display: grid; place-items: center; border-radius: 14px; color: var(--blue); background: var(--blue-light); font-size: 19px; }
+    .panel { padding: 31px 24px 24px; border: 1px solid rgba(255,255,255,.85); border-radius: 27px; background: rgba(255,253,249,.86); box-shadow: 0 24px 70px rgba(20,43,59,.11); backdrop-filter: blur(12px); }
+    .profile { display: flex; align-items: center; gap: 16px; margin-bottom: 25px; }
+    .mark { object-fit: cover; width: 72px; height: 72px; flex: 0 0 72px; display: grid; place-items: center; border-radius: 22px; color: #fff; background: var(--blue); font-family: Georgia, serif; font-size: 27px; box-shadow: 6px 6px 0 var(--gold); }
+    h1 { margin: 0 0 4px; font-size: 31px; line-height: 1.08; letter-spacing: -.045em; }
+    .role { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.35; }
+    .intro { margin: 0 0 24px; color: #3b4c56; font-size: 18px; line-height: 1.55; }
+    .eyebrow { margin: 0 0 12px 2px; color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .links { display: grid; gap: 12px; }
+    .link {
+      position: relative; overflow: hidden; min-height: 92px; display: flex; align-items: center; gap: 15px; padding: 16px 16px 16px 20px;
+      border: 1.5px solid var(--line); border-radius: 18px; color: inherit; background: var(--card); text-decoration: none; cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+    }
+    .link::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--gold); transform: scaleY(0); transform-origin: center; transition: transform .2s ease; }
+    .link:hover, .link:focus-visible { transform: translateY(-3px); border-color: var(--blue); background: #fff; box-shadow: 0 14px 30px rgba(20,43,59,.14); outline: none; }
+    .link:hover::before, .link:focus-visible::before, .link:active::before { transform: scaleY(1); }
+    .link:focus-visible { box-shadow: 0 0 0 4px rgba(229,173,57,.45), 0 14px 30px rgba(20,43,59,.14); }
+    .link:active { transform: scale(.975); border-color: var(--blue); background: #fbf3df; box-shadow: 0 0 0 4px rgba(229,173,57,.35); transition-duration: .06s; }
+    .icon { width: 52px; height: 52px; flex: 0 0 52px; display: grid; place-items: center; border-radius: 15px; color: var(--blue); background: var(--blue-light); font-size: 23px; transition: transform .2s ease, background-color .2s ease, color .2s ease; }
+    .link:hover .icon, .link:focus-visible .icon, .link:active .icon { background: var(--blue); color: #fff; transform: scale(1.07) rotate(-4deg); }
     .link:nth-of-type(2) .icon { color: #875f13; background: #f8edcf; }
-    .mail { margin: -3px 0 0 14px; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
-    .mail a { color: var(--blue); font-weight: 650; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .link:nth-of-type(2):hover .icon, .link:nth-of-type(2):focus-visible .icon, .link:nth-of-type(2):active .icon { background: var(--gold); color: var(--ink); }
     .link-copy { min-width: 0; flex: 1; }
-    .link-title { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 750; letter-spacing: -.015em; }
-    .link-sub { display: block; color: var(--muted); font-size: 12px; line-height: 1.35; }
-    .arrow { color: var(--muted); font-size: 20px; }
-    .contact { display: flex; justify-content: center; align-items: center; gap: 7px; margin: 18px 0 0; color: var(--muted); font-size: 13px; }
-    .contact a { color: var(--blue); font-weight: 650; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-    footer { margin-top: 19px; text-align: center; color: #7e898d; font-size: 11px; }
-    @media (max-width: 380px) { .panel { padding: 25px 18px 20px; } h1 { font-size: 24px; } }
+    .link-title { display: block; margin-bottom: 4px; font-size: 19px; font-weight: 750; letter-spacing: -.015em; }
+    .link-sub { display: block; color: var(--muted); font-size: 15px; line-height: 1.35; }
+    .arrow { color: var(--muted); font-size: 26px; transition: transform .2s ease, color .2s ease; }
+    .link:hover .arrow, .link:focus-visible .arrow, .link:active .arrow { color: var(--blue); transform: translate(4px, -4px); }
+    .mail { margin: -2px 0 0 12px; color: var(--muted); font-size: 15px; overflow-wrap: anywhere; }
+    .mail a { color: var(--blue); font-weight: 650; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; padding: 4px 2px; border-radius: 6px; transition: background-color .15s ease, color .15s ease; }
+    .mail a:hover, .mail a:focus-visible, .mail a:active { background: #f8edcf; color: var(--ink); outline: none; text-decoration-thickness: 2px; }
+    footer { margin-top: 19px; text-align: center; color: #6c777c; font-size: 14px; }
+    @media (max-width: 380px) { .panel { padding: 25px 18px 20px; } h1 { font-size: 27px; } .link-title { font-size: 18px; } .mail { font-size: 14px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
   </style>
 </head>
-<body>
+<body ontouchstart="">
   <main class="page">
     <p class="topline">Hier findest du mich</p>
     <section class="panel" aria-labelledby="name">
