@@ -38,7 +38,7 @@
     .topline::before { content: ""; width: 26px; height: 2px; background: var(--gold); }
     .panel { padding: 31px 24px 22px; border: 1px solid rgba(255,255,255,.85); border-radius: 27px; background: rgba(255,253,249,.86); box-shadow: 0 24px 70px rgba(20,43,59,.11); backdrop-filter: blur(12px); }
     .profile { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; }
-    .mark { width: 62px; height: 62px; flex: 0 0 62px; display: grid; place-items: center; border-radius: 20px; color: #fff; background: var(--blue); font-family: Georgia, serif; font-size: 27px; box-shadow: 6px 6px 0 var(--gold); }
+    .mark { object-fit: cover; width: 62px; height: 62px; flex: 0 0 62px; display: grid; place-items: center; border-radius: 20px; color: #fff; background: var(--blue); font-family: Georgia, serif; font-size: 27px; box-shadow: 6px 6px 0 var(--gold); }
     h1 { margin: 0 0 3px; font-size: 27px; line-height: 1.08; letter-spacing: -.045em; }
     .role { margin: 0; color: var(--muted); font-size: 13px; }
     .intro { margin: 0 0 23px; color: #43545e; font-size: 15px; line-height: 1.6; }
@@ -66,7 +66,7 @@
     <p class="topline">Hier findest du mich</p>
     <section class="panel" aria-labelledby="name">
       <header class="profile">
-        <div class="mark" aria-hidden="true">K.</div>
+        <img class="mark" src="kai.jpg" alt="Kai Kremer" width="62" height="62">
         <div>
           <h1 id="name">Hi, ich bin Kai.</h1>
           <p class="role">4-fach Papa &amp; Vorwerk Kundenberater</p>
